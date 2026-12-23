@@ -1,32 +1,31 @@
-# version 2
-1GB 1hr|20|23|-|*180*5*2*BN*1*1#@19-23=OFF
-250MB 24hrs|20|20|-|*180*5*2*BN*2*1#
-750MB+50SMS 24hrs|50|52|-|*180*5*2*BN*3*1#
-400MB 7days|50|49|-|*180*5*2*BN*4*1#
-1.5GB 24hrs|99|99|-|*180*5*2*BN*5*1#
-1GB till midnight|55|55|-|*180*5*2*BN*6*1#
-1.5GB 3hrs|50|50|-|*180*5*2*BN*7*1#@19-23=OFF
-2.5GB 30days|250|250|-|*180*5*2*BN*0*1*1#
-300 mins monthly|500|499|-|*180*5*2*BN*0*2*1#
-7GB 30days|500|500|-|*180*5*2*BN*0*3*1#
-800 mins 30days|1000|999|-|*180*5*2*BN*0*4*1#
-21GB 30days|1000|1100|-|*180*5*2*BN*0*5*1#
-8GB+400 mins 30days|1000|1001|-|*180*5*2*BN*0*6*1#
-20 SMS daily|5|5|-|*188*8*1*1*BN*1*2#
-200 SMS daily|10|10|-|*188*8*1*2*BN*1*2#
-1000 SMS weekly|30|30|-|*188*8*2*2*BN*1*2#
-1500 SMS monthly|100|101|-|*188*8*3*1*BN*1*2#
-3500 SMS monthly|200|201|-|*188*8*3*2*BN*1*2#
-350 Flex 2hrs|20|25|-|*444*5*1*3*BN*2*1#
-500 Flex 2hrs|30|35|-|*444*5*2*3*BN*2*1#
-350 Flex midnight|50|54|-|*444*5*3*3*BN*2*1#
-200 mins 7days Easy Talk|250|251|-|*444*7*6*3*BN*2*1#
-200 Kredo midnight|50|53|-|*444#>#>3>1>BN>3>2>1|some
-250 mins 7days|200|202|-|*444#>#>3>1>BN>5>2>1|some
-1250 mins 30days|1000|1300|-|*444#>#>3>1>BN>6>2>1
-45 mins 3hrs|20|22|-|*544*13*7*8*1*1*BN*1*00*13*8*1*1#@19-23=*544*14*7*8*1*1*BN*1*00*14*8*1*1#
-60 mins midnight|50|51|-|*544*13*7*8*1*1*BN*1*00*13*8*2*1#@19-23=*544*14*7*8*1*1*BN*1*00*14*8*2*1#
-250MB+WhatsApp 24hrs|20|24|-|*544*1*1*6*BN*3*1#
-1GB 1hr Tunukiwa|20|29|-|*544*12*1*BN*1*1#
-1.5GB 3hrs Gift|50|57|-|*544*5*8*BN*00*1*0*2*1#
-900MB till midnight|55|59|-|*544*5*8*BN*00*1*0*6*1#
+# version 7
+# removed 1.5GB 3hrs Gift, 900MB till midnight
+20 SMS daily|5|5|0|*188#>~giftsms>~dailysms>~20smsdaily>BN>~accept>~airtime|A
+200 SMS daily|10|10|0|*188#>~giftsms>~dailysms>~200smsdaily>BN>~accept>~airtime|A
+1GB 1hr|20|23|2|*180*5*2*BN*1*1#@19-23=OFF|E;also=19
+250MB 24hrs|20|20|0|*180*5*2*BN*2*1#|E
+45 mins 3hrs|20|22|0|*544#>13~mins>7~smsdeals>8~giftsms>1~buydailysmsbundle>1>BN>1>00>13~mins>8~hotminutes>1>1@19-23=*544*14*7*8*1*1*BN*1*00*14*8*1*1#|A;also=21,26
+250MB+WhatsApp 24hrs|20|24|0|*544#>1~patamore>1~dailypatamore>6~buyforother>BN>1>1|A
+350 Flex 2hrs|20|25|0|*444#>5~flex>1>3~buyforother>BN>2>1|A
+1GB 1hr Tunukiwa|20|29|0|*544#>12~gift>1>BN>1>1|A
+1000 SMS weekly|30|30|0|*188#>~giftsms>~weeklysms>~1000sms>BN>~accept>~airtime|A
+500 Flex 2hrs|30|35|0|*444#>5~flex>2>3~buyforother>BN>2>1|A
+400MB 7days|50|49|0|*180*5*2*BN*4*1#|E
+1.5GB 3hrs|50|50|0|*180*5*2*BN*7*1#@19-23=OFF|E;also=56
+60 mins midnight|50|51|0|*544#>13~mins>7~smsdeals>8~giftsms>1~buydailysmsbundle>1>BN>1>00>13~mins>8~hotminutes>2>1@19-23=*544*14*7*8*1*1*BN*1*00*14*8*2*1#|A;also=48
+750MB+50SMS 24hrs|50|52|0|*180*5*2*BN*3*1#|E
+200 Kredo midnight|50|53|0|*444#>#>3~tunukiwagift>1~giftafriend>BN>3>2>1|some
+350 Flex midnight|50|54|0|*444#>5~flex>3>3~buyforother>BN>2>1|A
+1GB till midnight|55|55|0|*180*5*2*BN*6*1#|E
+1.5GB 24hrs|99|99|0|*180*5*2*BN*5*1#|E;also=98,102,105,107,108,109,110,120
+1500 SMS monthly|100|101|0|*188#>~giftsms>~monthlysms>~1500sms>BN>~accept>~airtime|A
+3500 SMS monthly|200|201|0|*188#>~giftsms>~monthlysms>~3500sms>BN>~accept>~airtime|A
+250 mins 7days|200|202|0|*444#>#>3~tunukiwagift>1~giftafriend>BN>5>2>1|some;also=252
+2.5GB 30days|250|250|0|*180*5*2#>BN>0~monthly>1>1|E
+200 mins 7days Easy Talk|250|251|0|*444#>7~easy-talk>6>3~buyforother>BN>2>1|A;also=249
+300 mins monthly|500|499|0|*180*5*2#>BN>0~monthly>2>1|A
+7GB 30days|500|500|0|*180*5*2#>BN>0~monthly>3>1|E
+800 mins 30days|1000|999|0|*180*5*2#>BN>0~monthly>4>1|A
+8GB+400 mins 30days|1000|1001|0|*180*5*2#>BN>0~monthly>6>1|E
+21GB 30days|1000|1100|0|*180*5*2#>BN>0~monthly>5>1|E
+1250 mins 30days|1000|1300|0|*444#>#>3~tunukiwagift>1~giftafriend>BN>3>2>1|A
