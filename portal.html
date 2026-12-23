@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>BR Portal</title>
+<link rel="icon" href="logo.webp">
+<style>
+:root{--bg:#fff;--ink:#0f1c16;--soft:#4f6358;--card:#eff7f2;--acc:#0b5d3b;--bad:#8e3b3b;--gold:#8a6416;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#050b08;--ink:#f2f7f4;--soft:#a6c2b3;--card:#0b2318;--acc:#58c493;--bad:#e09a9a;--gold:#e9c46a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,sans-serif;padding-bottom:40px}
+header{background:#0b5d3b;color:#fff;padding:12px 16px}header div{max-width:760px;margin:auto;display:flex;gap:12px;align-items:center}
+header img{width:46px;height:46px}h1{margin:0;font-size:20px;line-height:1.2;overflow-wrap:anywhere}header p{margin:2px 0 0;color:#cdeedd;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px}
+button{min-height:46px;border-radius:12px;border:0;padding:0 18px;font:600 16px/1.2 system-ui,-apple-system,Roboto,sans-serif;background:#0b5d3b;color:#fff;cursor:pointer}
+button.s{background:var(--card);color:var(--ink)}button.r{background:#8e3b3b}button[disabled]{opacity:.55}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.g div{background:var(--card);border-radius:14px;padding:12px 14px}.g small{color:var(--soft);display:block}.g b{font-size:21px}
+.b{display:flex;gap:10px;flex-wrap:wrap}h2{font-size:18px;margin:22px 0 8px}
+.t{background:var(--card);border-radius:14px;padding:11px 14px;margin-bottom:8px;display:flex;gap:12px}.t>div:first-child{flex:1;min-width:0}.t small{color:var(--soft);display:block;overflow-wrap:anywhere}
+.t>div:last-child{text-align:right;white-space:nowrap}.t .b{margin-top:8px}.t button{min-height:44px;padding:0 14px;font-size:15px}
+.success{color:var(--acc)}.failed{color:var(--bad)}.review,.scheduled{color:var(--gold)}
+input{width:100%;max-width:280px;min-height:50px;font-size:22px;letter-spacing:.2em;border-radius:12px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);padding:0 14px;margin:8px 0 12px;display:block}
+#msg{min-height:24px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><div><img src="logo.webp" alt=""><span><h1 id="me">BR Portal</h1><p id="seen">Bingwa Royal Technologies</p></span></div></header>
+<main>
+<form id="login"><h2>Open your phone's portal</h2><label for="pin">Portal PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required><button id="go">Open</button><p id="lm" role="alert"></p></form>
+<div id="app" hidden>
+<div class="b"><button id="run"></button><button class="s" id="bal">Check airtime</button></div><p id="msg" role="status"></p>
+<div class="g" id="g"></div><h2>Latest sales</h2><div id="l"></div>
+</div>
+</main>
+<script>
+const $=i=>document.getElementById(i),te=new TextEncoder,td=new TextDecoder;
+const [id,salt]=location.hash.slice(1).split('.');let base,key,data,timer,open=false;
+const un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),en=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const derive=async p=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(salt),iterations:100000},await crypto.subtle.importKey('raw',te.encode(p),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const lock=async t=>{const iv=crypto.getRandomValues(new Uint8Array(12)),x=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode('c')},key,te.encode(t))),o=new Uint8Array(12+x.length);o.set(iv);o.set(x,12);return en(o)};
+const read=async t=>{const b=un(t);return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:te.encode('s')},key,b.slice(12))))};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?s+' seconds ago':s<3600?Math.round(s/60)+' minutes ago':s<86400?Math.round(s/3600)+' hours ago':Math.round(s/86400)+' days ago'};
+const money=n=>'Ksh '+n.toLocaleString('en-KE',{maximumFractionDigits:2});
+let last=0;async function send(c){const t=last=Math.max(Date.now(),last+1);const r=await fetch(base+'/r/'+id+'/c.json',{method:'POST',body:JSON.stringify(await lock(t+'|'+c))});if(!r.ok)throw 0}
+async function order(c,say,b){if(b)b.disabled=true;$('msg').textContent='Sending…';try{await send(c);$('msg').textContent=say+' The phone does it in about 20 seconds. If it is asleep it can take about 10 minutes.'}catch(e){$('msg').textContent='Could not send. Check your internet and try again.'}if(b)setTimeout(()=>b.disabled=false,4000)}
+const names={success:'Sent ✓',failed:'Failed',review:'Needs checking',queued:'Waiting',running:'Sending',scheduled:'Scheduled',skipped:'Skipped',sent:'Passed on',forward:'Passing on'};
+function draw(){const d=data.d,age=Date.now()-data.at;$('me').textContent=d.me;$('seen').textContent=(age>150000?'⚠ Phone last seen ':'● Phone seen ')+ago(data.at);
+ $('run').textContent=d.on?'Pause selling':'Start selling';$('run').className=d.on?'r':'';
+ $('g').replaceChildren(...[['Selling',d.on?'On':'Paused'],['Sent today',d.ok],['Failed today',d.bad],['Waiting',d.wait],['Airtime balance',d.bal<0?'Not read':money(d.bal)],['Airtime used today',money(d.air)],['Commission today',money(d.com)],['Average time',d.sec?d.sec+' s':'None yet'],['Accessibility',d.acc?'On':'Off'],['Battery',d.bat+'%'+(d.chg?', charging':'')]].map(([k,v])=>{const x=el('div');x.append(el('small','',k),el('b','',String(v)));return x}));
+ $('l').replaceChildren(...(d.sales.length?d.sales.map(([code,name,phone,offer,amount,state,note,at])=>{const r=el('div','t'),a=el('div'),z=el('div');a.append(el('b','',name||phone),el('small','',[phone,offer].filter(Boolean).join(' · ')));if(note&&state!='success')a.append(el('small','',note));
+  const bs=el('div','b');if(['failed','review','skipped'].includes(state)&&/^0\d{9}$/.test(phone)){const b=el('button','','Send again');b.onclick=()=>{if(confirm((state=='review'?'The first try may have gone through. Check with the customer first.\n\n':'')+'Send '+(offer||'the offer')+' to '+phone+' again?'))order('AGAIN '+code,'Sent to the phone.',b)};bs.append(b)}
+  if(['failed','review','queued','scheduled'].includes(state)){const b=el('button','s','Skip');b.onclick=()=>{if(confirm('Skip this sale?'))order('SKIP '+code,'Sent to the phone.',b)};bs.append(b)}if(bs.children.length)a.append(bs);
+  z.append(el('b','',money(amount)),el('small',state,names[state]||state),el('small','',new Date(at).toLocaleString('en-KE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));r.append(a,z);return r}):[el('p','','No sales yet.')]))}
+async function look(){const r=await fetch(base+'/r/'+id+'/s.json',{cache:'no-store'});if(!r.ok)throw Error('net');const t=await r.json();if(!t)throw Error('empty');const n=await read(t);const fresh=!data||n.at!=data.at;data=n;if(fresh)draw();else $('seen').textContent=(Date.now()-data.at>150000?'⚠ Phone last seen ':'● Phone seen ')+ago(data.at)}
+async function tick(){clearTimeout(timer);if(!document.hidden){try{await look()}catch(e){$('seen').textContent='No connection. Trying again…'}}timer=setTimeout(tick,document.hidden?30000:5000)}
+$('login').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('lm').textContent='Opening…';
+ try{const t=await(await fetch('portal.txt',{cache:'no-cache'})).text();base=t.split('\n').map(x=>x.trim().replace(/\/+$/,'')).find(x=>/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)?\.(firebaseio\.com|firebasedatabase\.app)$/.test(x));if(!base)throw Error('setup');
+  key=await derive($('pin').value.trim());await look();$('login').hidden=true;$('app').hidden=false;$('pin').value='';open=true;send('HI').catch(()=>{});setInterval(()=>{if(!document.hidden)send('HI').catch(()=>{})},90000);timer=setTimeout(tick,4000)}
+ catch(x){$('lm').textContent=x.message=='setup'?'The portal is not set up yet.':x.message=='empty'?'This phone has not connected yet. Open Bingwa Royal on it and check BR Portal is on.':x.name=='OperationError'?'Wrong PIN.':'No connection. Check your internet and try again.'}$('go').disabled=false};
+$('run').onclick=()=>{const p=data.d.on;if(confirm(p?'Pause selling?':'Start selling? Payments that are waiting will be sent.'))order(p?'PAUSE':'START',p?'Pausing.':'Starting.',$('run'))};
+$('bal').onclick=()=>order('BALANCE','Checking airtime.',$('bal'));
+if(!/^[\w-]{43}$/.test(id||'')||!/^[\w-]{43}$/.test(salt||'')){$('login').replaceChildren(el('h2','','This link is not complete'),el('p','','On the phone, open Bingwa Royal, then BR Portal, and copy the link again.'))}
+document.onvisibilitychange=()=>{if(!document.hidden&&open)tick()};
+</script>
+</body>
+</html>
