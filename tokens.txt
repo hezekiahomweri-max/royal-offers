@@ -1,0 +1,10 @@
+# version 2
+3 days unlimited|0|3|0
+1 day|20|1|0
+3 days|45|3|0
+1 week|100|7|0
+1 month|350|30|0
+1 year|3000|365|0
+100 tokens|10|0|100
+500 tokens|45|0|500
+1500 tokens|130|0|1500
