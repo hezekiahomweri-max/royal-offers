@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data, minutes and SMS offers</title>
+<meta name="description" content="Choose an offer, pay with M-Pesa and get it on your phone.">
+<link rel="icon" href="logo.webp">
+<style>
+:root{--bg:#fff;--ink:#0f1c16;--soft:#4f6358;--card:#eff7f2;--line:#cfe3d8;--green:#0b5d3b;--gold:#8a6416;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#050b08;--ink:#f2f7f4;--soft:#a6c2b3;--card:#0b2318;--line:#1d4231;--gold:#e9c46a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,sans-serif;padding-bottom:40px}
+header{background:#0b5d3b;color:#fff;padding:20px 16px}
+header div{max-width:640px;margin:auto;display:flex;gap:14px;align-items:center}
+header img{width:60px;height:60px}h1{margin:0;font-size:23px;line-height:1.2;overflow-wrap:anywhere}header p{margin:3px 0 0;color:#cdeedd;font-size:15px}
+main{max-width:640px;margin:auto;padding:0 16px}
+h2{font-size:18px;margin:26px 0 8px}
+.o{display:flex;width:100%;min-height:56px;align-items:center;gap:12px;padding:10px 14px;margin:0 0 8px;background:var(--card);color:var(--ink);border:1px solid transparent;border-radius:14px;font:inherit;text-align:left;cursor:pointer}
+.o:hover,.o:focus-visible{border-color:#128455}.o b{font-weight:600}.o span{flex:1}.o small{display:block;color:var(--soft)}
+.o strong{color:var(--green);font-size:18px;white-space:nowrap}@media(prefers-color-scheme:dark){.o strong{color:#58c493}}
+.o[disabled]{opacity:.6;cursor:default;border-color:transparent}
+dialog{border:0;border-radius:20px;padding:22px;width:min(440px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0008}
+dialog::backdrop{background:#000a}dialog h2{margin:0 0 4px;font-size:21px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 10px 10px 14px;margin:10px 0}
+.row div{flex:1;min-width:0}.row small{color:var(--soft);display:block}.row b{font-size:22px;overflow-wrap:anywhere}
+button.c,a.go,button.x{min-height:46px;border-radius:12px;font:600 16px/1.2 inherit;font-family:inherit;border:0;cursor:pointer;padding:0 16px}
+button.c{background:#cfe9dc;color:#0b3b26}a.go{display:flex;align-items:center;justify-content:center;background:#0b5d3b;color:#fff;text-decoration:none;margin-top:14px}
+button.x{width:100%;background:none;color:var(--soft);margin-top:6px}ol{padding-left:22px;margin:12px 0}li{margin:5px 0}
+.w{color:var(--gold);font-weight:600}footer{color:var(--soft);font-size:14px;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<header><div><img src="logo.webp" alt=""><span><h1 id="n">Bingwa Royal Technologies</h1><p id="s">Data, minutes and SMS</p></span></div></header>
+<main id="m"><p>Loading offers…</p></main>
+<footer>Powered by Bingwa Royal Technologies</footer>
+<dialog id="d" aria-labelledby="dn">
+<h2 id="dn"></h2><p class="w" id="dw" hidden></p>
+<div class="row"><div><small>1. Amount to pay, exactly</small><b id="da"></b></div><button class="c" data-c="a">Copy</button></div>
+<div class="row"><div><small id="dk"></small><b id="dt"></b></div><button class="c" data-c="t">Copy</button></div>
+<ol id="dl"></ol>
+<p>The bundle goes to <b>the number that pays</b>.</p>
+<a class="go" id="go" href="tel:*334%23">Open M-Pesa (*334#)</a><button class="x" id="x">Close</button>
+</dialog>
+<script>
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const hash=s=>{let h=0;for(const b of new TextEncoder().encode(s))h=(h*31+b)&0x3ffff;return A[h>>12]+A[h>>6&63]+A[h&63]};
+const un=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const kind=n=>/kredo|flex/i.test(n)?'Flex and Kredo':/(gb|mb)/i.test(n)?'Data':/sms/i.test(n)?'SMS':'Minutes';
+const hour=()=>+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Africa/Nairobi'}).format(new Date())%24;
+const pay=(q.get('t')||'').match(/^([tbp])(\d{5,12})(?:-([\w ]{1,20}))?$/),shop=(q.get('n')||'').slice(0,40);
+let now={};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function open(o){now={a:String(o.price),t:pay[2]};$('dn').textContent=o.name;$('da').textContent='Ksh '+o.price;$('dt').textContent=pay[2];
+ $('dk').textContent='2. '+{t:'Till number',b:'Paybill number',p:'Send money to'}[pay[1]];
+ const s={t:['Open M-Pesa and choose Lipa na M-Pesa','Choose Buy Goods and enter the Till','Enter the exact amount and your PIN'],b:['Open M-Pesa and choose Lipa na M-Pesa','Choose Pay Bill and enter the number'+(pay[3]?', account '+pay[3]:''),'Enter the exact amount and your PIN'],p:['Open M-Pesa and choose Send Money','Enter the phone number','Enter the exact amount and your PIN']}[pay[1]];
+ $('dl').replaceChildren(...s.map(t=>el('li','',t)));$('d').showModal()}
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const t=now[b.dataset.c];try{await navigator.clipboard.writeText(t)}catch(e){const i=document.createElement('input');i.value=t;$('d').append(i);i.select();document.execCommand('copy');i.remove()}b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)});
+$('x').onclick=()=>$('d').close();$('d').onclick=e=>{if(e.target===$('d'))$('d').close()};
+(async()=>{const m=$('m');
+ if(q.get('s')=='hakikisha'){let l=[];try{l=(await(await fetch('offers.txt',{cache:'no-cache'})).text()).split('\n').map(x=>x.split('|')).filter(f=>f.length>4&&f[0][0]!='#').map(f=>({k:hash(f[0]),name:f[0],price:+f[2]}))}catch(e){}
+  const o=q.get('o')||'',x=o?o.split('.').map(i=>{const f=l.find(y=>y.k==i.slice(0,3)),p=parseInt(i.slice(3),36);return f&&p>0?{name:f.name,price:p}:null}).filter(Boolean):l;
+  $('n').textContent='Hakikisha offers';document.title='Hakikisha offers';$('s').textContent='For Bingwa Royal sellers';m.replaceChildren();
+  if(!x.length){m.append(el('p','','The offers could not be loaded. Check your internet and open the link again.'));return}
+  const a=el('a','go','Download '+x.length+' offers in Bingwa Royal');a.id='get';a.href='intent://get?s=hakikisha'+(/^[\w.~-]+$/.test(o)?'&o='+o:'')+'#Intent;scheme=bingwaroyal;package=com.bingwaroyal;end';
+  const c=el('button','c wide','Copy link');c.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);c.textContent='Copied ✓'}catch(e){c.textContent='Copy it from the address bar'}setTimeout(()=>c.textContent='Copy link',2000)};
+  m.append(a,el('p','','If the app does not open, copy the link. In Bingwa Royal open Community · Hakikisha, tap Open a link or signature, and paste it.'),c,el('h2','','Offers and prices'));
+  for(const o of x.sort((a,b)=>a.price-b.price)){const r=el('div','o');r.append(el('span','',o.name),el('strong','','Ksh '+o.price));m.append(r)}return}
+ if(!shop||!pay){m.replaceChildren(el('h2','','Welcome'),el('p','','Bingwa Royal helps Bingwa agents sell data, minutes and SMS by themselves. To buy, open the link your seller gave you.'));return}
+ $('n').textContent=shop;document.title=shop+' offers';$('s').textContent='Data, minutes and SMS. Pay with M-Pesa';
+ const by={};try{const t=await(await fetch('offers.txt',{cache:'no-cache'})).text();for(const l of t.split('\n')){const f=l.split('|');if(f.length>4&&l[0]!='#')by[hash(f[0])]={name:f[0],off:/@19-23=OFF/.test(f[4])}}}catch(e){}
+ const list=[];for(const i of (q.get('o')||'').split('.')){let o=null,p=0;if(i[0]=='~'){const k=i.lastIndexOf('~');try{o={name:un(i.slice(1,k))}}catch(e){}p=parseInt(i.slice(k+1),36)}else{o=by[i.slice(0,3)];p=parseInt(i.slice(3),36)}if(o&&p>0)list.push({...o,price:p})}
+ m.replaceChildren();const h=hour(),late=h>=19&&h<23;
+ if(!list.length){m.append(el('p','','The offers could not be loaded. Check your internet and open the link again.'));return}
+ for(const k of ['Data','Minutes','Flex and Kredo','SMS']){const x=list.filter(o=>kind(o.name)==k).sort((a,b)=>a.price-b.price);if(!x.length)continue;m.append(el('h2','',k));
+  for(const o of x){const b=el('button','o'),s=el('span');s.append(el('b','',o.name));const shut=o.off&&late;if(o.off)s.append(el('small','',shut?'Comes back at 11pm':'Not sold 7pm to 11pm'));b.append(s,el('strong','','Ksh '+o.price));b.disabled=shut;b.onclick=()=>open(o);m.append(b)}}
+})();
+</script>
+</body>
+</html>
