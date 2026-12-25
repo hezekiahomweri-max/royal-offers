@@ -28,5 +28,4 @@ document.getElementById('sf').onsubmit=e=>{e.preventDefault();q.blur();const d=D
 function go(){const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName=='DETAILS'){if(q.value){q.value='';q.oninput()}d.open=true;d.scrollIntoView()}}addEventListener('hashchange',go);document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.onclick=()=>setTimeout(go));go();
 const $=i=>document.getElementById(i);
 fetch('tokens.txt',{cache:'no-cache'}).then(r=>r.text()).then(t=>{const o=/^#\s*shop\s+[\w-]{43}\s+\S/m.test(t);$('open').hidden=!o;$('shut').hidden=o}).catch(()=>{});
-fetch('app.txt',{cache:'no-cache'}).then(r=>r.text()).then(t=>{const x=t.split('
-')[0].split('|');if(x.length<3)return;$('hv').textContent=$('nv').textContent=x[1];$('tv').textContent=x[1]+', tap to update';if(x[3])$('nn').textContent='What is new: '+x[3]+'.';document.querySelectorAll('a[download]').forEach(a=>a.href='bingwa-royal.apk?v='+x[0])}).catch(()=>{});</script></body></html>
+fetch('app.txt',{cache:'no-cache'}).then(r=>r.text()).then(t=>{const x=t.split('\n')[0].split('|');if(x.length<3)return;$('hv').textContent=$('nv').textContent=x[1];$('tv').textContent=x[1]+', tap to update';if(x[3])$('nn').textContent='What is new: '+x[3]+'.';document.querySelectorAll('a[download]').forEach(a=>a.href='bingwa-royal.apk?v='+x[0])}).catch(()=>{});</script></body></html>
