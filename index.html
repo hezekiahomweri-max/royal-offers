@@ -52,7 +52,7 @@ dialog{max-height:92vh;overflow:auto}.w{color:var(--gold);font-weight:600}footer
 <button class="go" id="go" type="button">Copy the Till and open M-Pesa</button></div><button class="x" id="x">Close</button>
 </dialog>
 <script>
-if(!location.search)location.replace('download.html');
+if(!location.search)location.replace('home.html');
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const hash=s=>{let h=0;for(const b of new TextEncoder().encode(s))h=(h*31+b)&0x3ffff;return A[h>>12]+A[h>>6&63]+A[h&63]};
 const un=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
