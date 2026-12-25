@@ -109,7 +109,7 @@ function ask(k,p,t){want=[k,p,t];sales(data.d);if(data.d.view)send('VIEW '+k+' '
 function sales(d){const now=same(d);$('ch').hidden=$('sf').hidden=!d.view;$('ch').replaceChildren(...kinds.map(([k,n])=>{const b=el('button',k==want[0]?'on':'',n+(k=='unmatched'&&d.un?' ('+d.un+')':''));b.onclick=()=>ask(k,0,want[2]);return b}));
  $('newer').hidden=!d.view||want[1]==0;$('older').hidden=!now||!d.view[3];$('newer').disabled=$('older').disabled=!now;
  if(d.view&&!now){$('l').replaceChildren(el('p','','Asking the phone…'));return}
- $('l').replaceChildren(...(d.sales.length?d.sales.map(x=>{const[code,name,phone,offer,amount,state,note,at]=x,r=el('button','t'),a=el('span'),z=el('span');a.append(el('b','',name||phone),el('small','',[phone,offer].filter(Boolean).join(' · ')));if(note)a.append(el('small','',note));
+ $('l').replaceChildren(...(d.sales.length?d.sales.map(x=>{const[code,name,phone,offer,amount,state,note,at,com]=x,r=el('button','t'),a=el('span'),z=el('span');a.append(el('b','',name||phone),el('small','',[phone,offer].filter(Boolean).join(' · ')));if(note)a.append(el('small','',note));if(com!=null)a.append(el('small','success','Commission '+money(com)));
   z.append(el('b','',money(amount)),el('small',state,names[state]||state),el('small','',hm2(at)));r.append(a,z);r.onclick=()=>{picked=x;full(data.d);$('dd').showModal();if(data.d.view)send('OPEN '+code).catch(()=>{})};return r}):[el('p','',d.view?'No sales here.':'No sales yet.')]));
  if(!d.view)$('l').append(el('p','','Install Royal 1.0-test44 or newer on that phone to see all its sales.'))}
 const hm2=t=>new Date(t).toLocaleString('en-KE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
