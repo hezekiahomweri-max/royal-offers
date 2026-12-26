@@ -1,1 +1,1 @@
-65|1.1.4|https://hezekiahomweri-max.github.io/royal-offers/home.html|Buy tokens with airtime from SIM 1 or SIM 2, or M-Pesa
+66|1.1.5|https://hezekiahomweri-max.github.io/royal-offers/home.html|Buy tokens by M-Pesa: write the number and that phone asks for the PIN, when the owner has linked it
