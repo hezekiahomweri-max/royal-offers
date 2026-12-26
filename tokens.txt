@@ -1,5 +1,5 @@
-# version 2
-3 days unlimited|0|3|0
+# version 3
+7 days unlimited|0|7|0
 1 day|20|1|0
 3 days|45|3|0
 1 week|100|7|0
