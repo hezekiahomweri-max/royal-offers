@@ -1,5 +1,6 @@
-# version 4
+# version 5
 # shop z44HeWkLxFT-Kfyg-RNJnQ5bwKKitOgH8pNr7AQV8Tw Till 3609140
+# prompt
 7 days unlimited|0|7|0
 1 day|20|1|0
 3 days|45|3|0
