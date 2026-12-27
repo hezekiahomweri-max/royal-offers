@@ -1,4 +1,4 @@
-# version 12
+# version 13
 # removed 1.5GB 3hrs Gift, 900MB till midnight
 20 SMS daily|5|5|0|*188#>~giftsms>~dailysms>~20smsdaily>BN>~accept>~airtime|A
 200 SMS daily|10|10|0|*188#>~giftsms>~dailysms>~200smsdaily>BN>~accept>~airtime|A
@@ -30,6 +30,7 @@
 21GB 30days|1000|1100|0|*180*5*2#>BN>0~monthly>5>1|E
 1250 mins 30days|1000|1300|0|*444#>#>3~tunukiwagift>1~giftafriend>BN>2>2>1|A
 5GB 3days Gift|250|252|0|*544#>12~gift>3~weekly&monthly>1>BN>1>1|A
+5GB-3Days|250|255|0|*544#>12~gift>3~weekly&monthly>1>BN>1>1|A
 400MB 1hr|20|21|0|*180*5*2#>BN>~400mb>~airtime|A|find
 100 SMS weekly|20|26|0|*188#>~giftsms>~weeklysms>~100sms>BN>~accept>~airtime|A|find
 43 mins 3hrs Tunukiwa|20|27|0|*444#>#>~tunukiwagift>~giftafriend>BN>~43min>~airtime|A|find
