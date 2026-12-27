@@ -1,4 +1,4 @@
-# version 10
+# version 12
 # removed 1.5GB 3hrs Gift, 900MB till midnight
 20 SMS daily|5|5|0|*188#>~giftsms>~dailysms>~20smsdaily>BN>~accept>~airtime|A
 200 SMS daily|10|10|0|*188#>~giftsms>~dailysms>~200smsdaily>BN>~accept>~airtime|A
@@ -28,7 +28,8 @@
 800 mins 30days|1000|999|0|*180*5*2#>BN>0~monthly>4>1|A
 8GB+400 mins 30days|1000|1001|0|*180*5*2#>BN>0~monthly>6>1|E
 21GB 30days|1000|1100|0|*180*5*2#>BN>0~monthly>5>1|E
-1250 mins 30days|1000|1300|0|*444#>#>3~tunukiwagift>1~giftafriend>BN>3>2>1|A
+1250 mins 30days|1000|1300|0|*444#>#>3~tunukiwagift>1~giftafriend>BN>2>2>1|A
+5GB 3days Gift|250|252|0|*544#>12~gift>3~weekly&monthly>1>BN>1>1|A
 400MB 1hr|20|21|0|*180*5*2#>BN>~400mb>~airtime|A|find
 100 SMS weekly|20|26|0|*188#>~giftsms>~weeklysms>~100sms>BN>~accept>~airtime|A|find
 43 mins 3hrs Tunukiwa|20|27|0|*444#>#>~tunukiwagift>~giftafriend>BN>~43min>~airtime|A|find
@@ -40,7 +41,6 @@
 750MB+WhatsApp 24hrs|50|57|0|*544#>~patamore>~dailypatamore>~750mb>~buyforother>BN>~airtime|A|find
 1.5GB+WhatsApp 24hrs|99|103|0|*544#>~patamore>~dailypatamore>~1.5gb>~buyforother>BN>~airtime|A|find
 2GB 24hrs Gift|100|102|0|*544#>~gift>BN>~2gb>~airtime|A|find
-5GB 3days Gift|250|252|0|*544#>12~gift>3~weekly&monthly>1>BN>1>1|A|find
 1.5GB 24hrs Gift|99|105|0|*544#>12~gift>2~daily&hourly>1>BN>1>1|A|find
 2.5GB 7days Gift|300|302|0|*544#>12~gift>3~weekly&monthly>2>BN>1>1|A|find
 2GB+100 mins+50 SMS Gift|500|502|0|*544#>12~gift>3~weekly&monthly>3>BN>1>1|A|find
