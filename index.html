@@ -39,9 +39,9 @@ dialog{max-height:92vh;overflow:auto}.w{color:var(--gold);font-weight:600}footer
 <footer>Powered by Bingwa Royal Technologies</footer>
 <dialog id="d" aria-labelledby="dn">
 <h2 id="dn"></h2><p class="w" id="dw" hidden></p>
-<form id="of" hidden novalidate><label for="p1">Number that pays</label><input class="i" id="p1" type="tel" inputmode="tel" autocomplete="tel" placeholder="07… or 01…" maxlength="16">
+<form id="of" hidden novalidate><label for="p1">Number that pays</label><input class="i" id="p1" type="tel" inputmode="tel" autocomplete="tel" placeholder="07… or 01…">
 <label class="y"><input type="checkbox" id="sm" checked> The same number gets the bundle</label>
-<div id="p2w" hidden><label for="p2">Number to receive</label><input class="i" id="p2" type="tel" inputmode="tel" placeholder="07… or 01…" maxlength="16"></div>
+<div id="p2w" hidden><label for="p2">Number to receive</label><input class="i" id="p2" type="tel" inputmode="tel" placeholder="07… or 01…"></div>
 <p class="er" id="oe" role="alert"></p><button class="go" id="ob">Continue to pay</button></form>
 <div id="py"><div class="st" id="st" role="status" hidden></div>
 <div id="how"><div class="row"><div><small>1. Amount to pay, exactly</small><b id="da"></b></div><button class="c" data-c="a">Copy</button></div>
@@ -60,6 +60,7 @@ const kind=n=>/kredo|flex/i.test(n)?'Flex and Kredo':/(gb|mb)/i.test(n)?'Data':/
 const hour=()=>+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Africa/Nairobi'}).format(new Date())%24;
 const pay=(q.get('t')||'').match(/^([tbp])(\d{5,12})(?:-([\w ]{1,20}))?$/),shop=(q.get('n')||'').slice(0,40);
 let now={};
+const pickNum=t=>{t=String(t||'').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g,'').replace(/\u00a0/g,' ');const m=t.match(/(?:^|[^\d*])(?:(?:\+|00)?254[ -]*(?:\(?0\)?[ -]*)?|0[ -]*)([17](?:[ -]*\d){8})(?![\d*])/)||t.match(/^ *([17](?:[ -]*\d){8}) *$/);return m?'0'+m[1].replace(/\D/g,''):null},numBox=i=>{const f=()=>{const p=pickNum(i.value);if(p&&p!=i.value){i.value=p;i.dispatchEvent(new Event('input',{bubbles:true}))}};i.addEventListener('input',f);i.addEventListener('paste',e=>{const p=pickNum(e.clipboardData&&e.clipboardData.getData('text'));if(p){e.preventDefault();i.value=p;i.dispatchEvent(new Event('input',{bubbles:true}))}})};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function open(o){now={a:String(o.price),t:pay[2]};$('dn').textContent=o.name;$('da').textContent='Ksh '+o.price;$('dt').textContent=pay[2];
  $('dk').textContent='2. '+{t:'Till number',b:'Paybill number',p:'Send money to'}[pay[1]];
@@ -67,7 +68,7 @@ function open(o){now={a:String(o.price),t:pay[2]};$('dn').textContent=o.name;$('
  $('dl').replaceChildren(...s.map(t=>el('li','',t)));stop();cur=null;$('st').hidden=$('cf').hidden=true;$('how').hidden=$('go').hidden=$('who').hidden=false;$('who').innerHTML='The bundle goes to <b>the number that pays</b>.';$('of').hidden=!key;$('py').hidden=!!key;$('oe').textContent='';pick=o;$('d').showModal()}
 // ---- the customer's two numbers go to the seller's phone, locked with its own key, so nobody else can read them
 let key=null,base='',shopId='',pick=null,cur=null,tm=0;const te=new TextEncoder,td=new TextDecoder,en=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),raw=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
-const tel=s=>{const m=s.replace(/[\s-]/g,'').match(/^(?:\+?254|0)([17]\d{8})$/);return m?'0'+m[1]:null};
+const tel=s=>pickNum(s);numBox($('p1'));numBox($('p2'));
 async function ready(){const k=q.get('k')||'';if(!/^[\w-]{43}$/.test(k)||!window.crypto||!crypto.subtle)return;const t=await(await fetch('portal.txt',{cache:'no-cache'})).text();const b=t.split('\n').map(x=>x.trim().replace(/\/+$/,'')).find(x=>/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)?\.(firebaseio\.com|firebasedatabase\.app)$/.test(x));if(!b)return;
  const p=await(await fetch(b+'/o/'+k+'/k.json')).json();if(typeof p!='string')return;const u=raw(p);if(en(new Uint8Array(await crypto.subtle.digest('SHA-256',u)))!=k)return;key=await crypto.subtle.importKey('raw',u,{name:'ECDH',namedCurve:'P-256'},false,[]);base=b;shopId=k}
 async function drop(text){const e=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']),x=await crypto.subtle.deriveBits({name:'ECDH',public:key},e.privateKey,256),a=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',x),'AES-GCM',false,['encrypt']),iv=rnd(12),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode('o')},a,te.encode(text))),p=new Uint8Array(await crypto.subtle.exportKey('raw',e.publicKey)),o=new Uint8Array(77+c.length);o.set(p);o.set(iv,65);o.set(c,77);
