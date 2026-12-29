@@ -56,7 +56,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav button{flex:none!important;padding:
 #raP{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff;color:#000}#raP.dk{background:#000;color:#fff}
 #raP>.pg{position:absolute;inset:0;display:flex;flex-direction:column}
 #app9 .bx{min-width:0;position:relative}#app9 .tx{white-space:pre-wrap;overflow-wrap:anywhere}#app9 .tx.ov{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical}
-#app9 .sc{scrollbar-width:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#app9 .hs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;display:flex}#app9 .hs::-webkit-scrollbar,#app9 .sc::-webkit-scrollbar{display:none}
+#app9 .sc{scrollbar-width:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}#app9 .hs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;display:flex}#app9 .hs::-webkit-scrollbar,#app9 .sc::-webkit-scrollbar{display:none}
 #app9 .cl{cursor:pointer;touch-action:manipulation}#app9 .ho{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#app9 .cl:active,#app9 .cl.dn,#app9 .cl.on1{filter:brightness(.86)}#app9 .dk .cl:active{filter:brightness(1.5)}
 #app9 input.ed,#app9 textarea.ed{display:block;width:100%;max-width:none;min-height:0;margin:0;letter-spacing:0;font:400 16px/1.25 Roboto,system-ui,sans-serif;outline:0;resize:none;-webkit-text-stroke:.2px}#app9 .ed::placeholder{color:#44564c;opacity:1}#app9 .dk .ed::placeholder{color:#b9d0c3}#app9 .ed:focus{box-shadow:0 0 0 2px #1f9d63}
 #app9 .sw{width:44px;height:24px;border-radius:12px;background:#8fa399;position:relative;flex:none;cursor:pointer;transition:background .15s}#app9 .sw u{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff;box-shadow:0 1px 3px #0006;transition:left .15s}#app9 .sw.on{background:#1f9d63}#app9 .sw.on u{left:23px}
@@ -69,6 +69,11 @@ nav{overflow-x:auto;scrollbar-width:none}nav button{flex:none!important;padding:
 #raT{position:absolute;left:24px;right:24px;bottom:84px;z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}#raT div{max-width:100%;background:#26332c;color:#fff;border-radius:22px;padding:12px 18px;font-size:15px;line-height:1.35;box-shadow:0 4px 16px #0006;overflow-wrap:anywhere}
 #raP .wt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;font-size:16px;line-height:1.45}#raP .wt img{width:96px;height:96px}#raP .wt b{font-size:20px}
 #toApp{display:block;width:100%;margin:0 0 10px;background:#0b5d3b}
+#raP .sc>*{flex-shrink:0}
+/* while the page moves nothing lights up under the finger, so it glides */
+#raP.mv .cl{filter:none!important}
+#raP .pg,#raP .po{contain:layout paint}
+
 /*/RA*/</style>
 </head>
 <body>
@@ -440,8 +445,14 @@ function page(p){if(p=='!out')return logout();const here=cur0&&cur0.p==p;if(here
 function drawer(y){menu=y;const o=$('raD');if(o)o.remove();if(!y||!cur0||!cur0.dr)return;const d=mkE('div');d.id='raD';d.onclick=()=>drawer(false);const x=mk({...cur0.dr,w:290,lg:3},{k:'f'},ctx('menu'));x.onclick=v=>v.stopPropagation();x.style.display='flex';x.style.height='100%';x.style.width='';d.append(x);$('raP').append(d)}
 const ctx=k=>({g:cur0.g,key:k,n:0,late:[],dk:cur0.dk,pop:k!=cur0.p&&k!='menu'});
 let shownP='';
-function draw(old){const c=cur0,R=$('raP'),was=R.querySelector('.pg'),a=D.activeElement,ak=a&&a.dataset&&a.dataset.k,ss=a&&ak?[a.selectionStart,a.selectionEnd]:null,same=shownP==c.p,tops=same&&was?[...was.querySelectorAll('.sc,.hs')].map(x=>[x.scrollTop,x.scrollLeft]):[],pm=[...R.querySelectorAll('.po')].map(x=>[x.dataset.i,x.querySelector('.md').scrollTop]);
- R.className=c.dk?'dk':'';const v=ctx(c.p),pg=mkE('div','pg'),e=mk(c.n,null,v);e.style.flex='1';e.style.minHeight='0';pg.append(e);const l=[...v.late];const pops=old?[]:(c.po||[]).filter(p=>!hidePop[p[0]]).map(p=>{const q=ctx('pop'+p[0]),o=pop(p,q);l.push(...q.late);return o});
+/** The page is never rebuilt under a moving finger. New numbers wait until the scrolling has come to rest */
+let finger=false,moved9=0,later9=null;const still=()=>!finger&&Date.now()-moved9>220;
+const R9=$('raP');R9.addEventListener('touchstart',()=>{finger=true},{passive:true,capture:true});for(const k of['touchend','touchcancel'])R9.addEventListener(k,v=>{finger=v.touches.length>0;moved9=Math.max(moved9,Date.now()-120)},{passive:true,capture:true});
+R9.addEventListener('scroll',()=>{moved9=Date.now();R9.classList.add('mv')},{passive:true,capture:true});
+function calm(){clearTimeout(later9);if(!on)return;if(still()){R9.classList.remove('mv');if(dirty9){dirty9=false;draw()}return}later9=setTimeout(calm,90)}
+let dirty9=false;setInterval(()=>{if(on&&still()&&R9.classList.contains('mv'))R9.classList.remove('mv')},300);
+function draw(old){if(!old&&cur0&&shownP==cur0.p&&!still()){dirty9=true;return calm()}dirty9=false;const c=cur0,R=$('raP'),was=R.querySelector('.pg'),a=D.activeElement,ak=a&&a.dataset&&a.dataset.k,ss=a&&ak?[a.selectionStart,a.selectionEnd]:null,same=shownP==c.p,tops=same&&was?[...was.querySelectorAll('.sc,.hs')].map(x=>[x.scrollTop,x.scrollLeft]):[],pm=[...R.querySelectorAll('.po')].map(x=>[x.dataset.i,x.querySelector('.md').scrollTop]);
+ R.classList.toggle('dk',!!c.dk);const v=ctx(c.p),pg=mkE('div','pg'),e=mk(c.n,null,v);e.style.flex='1';e.style.minHeight='0';pg.append(e);const l=[...v.late];const pops=old?[]:(c.po||[]).filter(p=>!hidePop[p[0]]).map(p=>{const q=ctx('pop'+p[0]),o=pop(p,q);l.push(...q.late);return o});
  R.querySelectorAll('.pg,.po,.wt').forEach(x=>x.remove());R.prepend(pg);pops.forEach(o=>R.append(o));l.forEach(f=>f());shownP=c.p;[...pg.querySelectorAll('.sc,.hs')].forEach((x,i)=>{if(tops[i]){x.scrollTop=tops[i][0];x.scrollLeft=tops[i][1]}});pm.forEach(([i,t])=>{const o=R.querySelector('.po[data-i="'+i+'"] .md');if(o)o.scrollTop=t});
  if(ak){const b=[...R.querySelectorAll('.ed')].find(x=>x.dataset.k==ak);if(b){b.focus({preventScroll:true});try{b.setSelectionRange(ss[0],ss[1])}catch(x){}}}
  const live=new Set([...R.querySelectorAll('.ed')].map(x=>x.dataset.k));for(const k in edits)if(!live.has(k))delete edits[k];if(menu)drawer(true)}
