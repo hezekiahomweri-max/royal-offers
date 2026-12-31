@@ -75,7 +75,7 @@ async function drop(text){const e=await crypto.subtle.generateKey({name:'ECDH',n
  const r=await fetch(base+'/o/'+shopId+'/q/'+en(rnd(16))+'.json',{method:'PUT',body:JSON.stringify({d:en(o),t:{'.sv':'timestamp'}})});if(!r.ok)throw 0}
 const stop=()=>{clearTimeout(tm);tm=0};
 function say(k,t){$('st').hidden=false;$('st').className='st '+k;$('st').textContent=t}
-function show(s,to){const o=cur;$('how').hidden=$('go').hidden=$('who').hidden='SDFH'.includes(s);if(s=='D'){say('D','Sent ✓ to '+to+'. Dial *544*44# on that phone to check the balance.');$('cf').hidden=true;return true}
+function show(s,to){const o=cur;$('how').hidden=$('go').hidden=$('who').hidden='SDFH'.includes(s);if(s=='D'){say('D','Sent ✓ to '+to+'. Dial '+(pick&&kind(pick.name)!='Data'?'*444#':'*544*44#')+' on that phone to check the balance.');$('cf').hidden=true;return true}
  if(s=='F'){say('F','Payment received. The seller will check this one and send it. You do not need to pay again.');$('cf').hidden=true;return true}
  if(s=='S'){say('','Payment received. Sending to '+to+'…');$('cf').hidden=true}else if(s=='H'){say('','Payment received. One last step: type the M-Pesa code from your message, so it goes to '+o.b+'. This is only for the first time. Without it, it goes to the number that paid after 4 minutes.');$('cf').hidden=false}
  else if(s=='T'){say('','The seller’s phone is ready. Pay now, and it goes to '+o.b+' by itself.');$('cf').hidden=true}else if(s=='W')say('','The seller’s phone is ready. Pay now. This page will see your payment by itself.');return false}
